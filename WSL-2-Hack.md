@@ -6,7 +6,20 @@ Here some notes to provide, static IPv4, disable IPv6, configure hostname, /etc/
 sudo nano /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
 network: {config: disabled}
 ```
-
+```
+sudo nano /etc/netplan/01-network-lo.yaml
+```
+```
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    lo:
+      link-local: [ ipv4 ]
+      dhcp4: no
+      addresses:
+        - 127.0.0.1/8
+```
 ```
 sudo nano /etc/netplan/01-network-eth0.yaml
 ```
@@ -33,19 +46,23 @@ sudo bash -c 'echo "generateHosts = false" >> /etc/wsl.conf'
 ## SET /etc/resolv.conf
 ```
 sudo bash -c 'echo "nameserver 9.9.9.9" > /etc/resolv.conf'
+sudo bash -c 'echo "nameserver 1.1.1.1" > /etc/resolv.conf'
 sudo chattr +i /etc/resolv.conf
 ```
 
 ## Set Hostname
 ```
-hostnamectl set-hostname podman
+hostnamectl set-hostname podman.infra.lan
 ```
 ## SET /etc/hosts
 ```
 sudo bash -c 'echo "127.0.0.1       localhost" > /etc/hosts'
+sudo bash -c 'echo "127.0.1.1       WindowsHostName WindowsHostName.localdomaine" >> /etc/hosts'
 sudo bash -c 'echo "172.23.96.2     podman podman.infra.lan"  >> /etc/hosts'
 sudo chattr +i /etc/hosts
 ```
+Replace WindowsHostName with the  real name of you Windows Host Machine
+
 ## DISABLE IPV6
 
 GRUB_CMDLINE_LINUX_DEFAULT="console=tty1 console=ttyS0 ipv6.disable=1"
@@ -89,3 +106,14 @@ podman info
 ```
 addgroup docker
 ```
+## SET Port forwarding
+Launch powershell in admin mode
+```
+netsh interface portproxy add v4tov4 listenport=443 listenaddress=0.0.0.0 connectport=443 connectaddress=172.19.208.2
+```
+
+Connectport must be the same as mapped container port (the one exposed by the container during setup)
+
+Listenport is the port to open on the Windows Machine, should be the same as Connectport but may differ is the port is already affected to another service on local computer
+
+
