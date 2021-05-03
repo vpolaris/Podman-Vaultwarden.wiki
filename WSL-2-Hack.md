@@ -46,7 +46,7 @@ sudo bash -c 'echo "generateHosts = false" >> /etc/wsl.conf'
 ## SET /etc/resolv.conf
 ```
 sudo bash -c 'echo "nameserver 9.9.9.9" > /etc/resolv.conf'
-sudo bash -c 'echo "nameserver 1.1.1.1" > /etc/resolv.conf'
+sudo bash -c 'echo "nameserver 1.1.1.1" >> /etc/resolv.conf'
 sudo chattr +i /etc/resolv.conf
 ```
 
