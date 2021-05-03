@@ -119,3 +119,7 @@ Listenport is the port to open on the Windows Machine, should be the same as Con
 A good approach
 https://www.youtube.com/watch?v=yCK3easuYm4
 
+## Launch WSL at startup
+
++ Follow this process  
+https://medium.com/swlh/how-to-run-ubuntu-in-wsl2-at-startup-on-windows-10-c4567d6c48f1
