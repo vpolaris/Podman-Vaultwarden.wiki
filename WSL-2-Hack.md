@@ -109,7 +109,7 @@ addgroup docker
 ## SET Port forwarding
 Launch powershell in admin mode
 ```
-netsh interface portproxy add v4tov4 listenport=443 listenaddress=0.0.0.0 connectport=443 connectaddress=172.19.208.2
+netsh interface portproxy add v4tov4 listenport=443 listenaddress=0.0.0.0 connectport=443 connectaddress=172.23.96.2
 ```
 
 Connectport must be the same as mapped container port (the one exposed by the container during setup)
