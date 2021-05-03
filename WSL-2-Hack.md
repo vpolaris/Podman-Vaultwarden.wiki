@@ -116,4 +116,6 @@ Connectport must be the same as mapped container port (the one exposed by the co
 
 Listenport is the port to open on the Windows Machine, should be the same as Connectport but may differ is the port is already affected to another service on local computer
 
+A good approach
+https://www.youtube.com/watch?v=yCK3easuYm4
 
